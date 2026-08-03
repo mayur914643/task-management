@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Learn Angular Signals",
+      "description": "Study Angular Signals",
+      "status": "todo",
+      "priority": "high",
+      "dueDate": "2026-08-10"
+    }
+  ]
+}
