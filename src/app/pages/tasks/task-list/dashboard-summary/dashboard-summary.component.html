@@ -1,0 +1,29 @@
+<div class="summary-container">
+
+  @for(item of summary; track item.title){
+
+    <mat-card class="summary-card {{item.class}}">
+
+      <div class="card-content">
+
+        <div>
+
+          <h3>{{item.title}}</h3>
+
+          <h2>{{item.count}}</h2>
+
+        </div>
+
+        <mat-icon>
+
+          {{item.icon}}
+
+        </mat-icon>
+
+      </div>
+
+    </mat-card>
+
+  }
+
+</div>

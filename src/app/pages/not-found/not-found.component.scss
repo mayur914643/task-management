@@ -1,0 +1,49 @@
+.not-found-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:80vh;
+
+    text-align:center;
+
+}
+
+h1{
+
+    font-size:120px;
+
+    margin:0;
+
+    color:#1976d2;
+
+}
+
+h2{
+
+    margin:10px 0;
+
+}
+
+p{
+
+    color:#666;
+
+    margin-bottom:25px;
+
+}
+
+button{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}

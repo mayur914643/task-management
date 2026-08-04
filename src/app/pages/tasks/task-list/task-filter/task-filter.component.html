@@ -1,0 +1,68 @@
+<form [formGroup]="filterForm" class="filter-container">
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Search Task</mat-label>
+
+    <input
+      matInput
+      placeholder="Search by title"
+      formControlName="search">
+
+    <mat-icon matSuffix>search</mat-icon>
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Status</mat-label>
+
+    <mat-select formControlName="status">
+
+      <mat-option value="">All</mat-option>
+
+      <mat-option value="todo">Todo</mat-option>
+
+      <mat-option value="in-progress">In Progress</mat-option>
+
+      <mat-option value="completed">Completed</mat-option>
+
+    </mat-select>
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Priority</mat-label>
+
+    <mat-select formControlName="priority">
+
+      <mat-option value="">All</mat-option>
+
+      <mat-option value="high">High</mat-option>
+
+      <mat-option value="medium">Medium</mat-option>
+
+      <mat-option value="low">Low</mat-option>
+
+    </mat-select>
+
+  </mat-form-field>
+
+  <div class="action-buttons">
+
+    <button mat-stroked-button type="button">
+
+      Reset
+
+    </button>
+
+    <button mat-raised-button color="primary" type="button">
+
+      Search
+
+    </button>
+
+  </div>
+
+</form>

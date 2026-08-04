@@ -1,0 +1,18 @@
+<div class="task-page">
+
+  <div class="page-header">
+    <h2>Task Management</h2>
+
+    <button mat-raised-button color="primary" (click)="addTask()">
+      <mat-icon>add</mat-icon>
+      Add New Task
+    </button>
+  </div>
+
+  <app-dashboard-summary></app-dashboard-summary>
+
+  <app-task-filter></app-task-filter>
+
+  <app-task-table  [tasks]="tasks()"></app-task-table>
+
+</div>
