@@ -17,18 +17,23 @@ import { TaskService } from '../services/task.service';
 export class TaskListComponent {
   constructor(private router: Router, private taskService: TaskService) { }
 
- tasks = this.taskService.tasks;
+  tasks = this.taskService.tasks;
 
 
   ngOnInit() {
 
-   this.taskService.getTasks();
+    this.taskService.getTasksList();
 
   }
 
 
   addTask(): void {
     this.router.navigate(['/tasks/add']);
+  }
+  onEditTask(task: any): void {
+
+    this.router.navigate(['/tasks/edit', task.id]);
+
   }
 
 }

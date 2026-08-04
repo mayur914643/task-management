@@ -13,6 +13,6 @@
 
   <app-task-filter></app-task-filter>
 
-  <app-task-table  [tasks]="tasks()"></app-task-table>
+  <app-task-table  [tasks]="tasks()"  (editTask)="onEditTask($event)"></app-task-table>
 
 </div>

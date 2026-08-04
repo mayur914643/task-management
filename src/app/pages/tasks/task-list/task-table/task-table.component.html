@@ -54,7 +54,7 @@
 
     <td mat-cell *matCellDef="let task">
 
-      <button mat-icon-button color="primary">
+      <button mat-icon-button color="primary"  (click)="onEdit(task)">
         <mat-icon>edit</mat-icon>
       </button>
 

@@ -16,7 +16,7 @@ export const TASK_ROUTES: Routes = [
             ),
     },
     {
-        path: ':id/edit',
+        path: 'edit/:id',
         loadComponent: () =>
             import('./task-form/task-form.component').then(
                 (m) => m.TaskFormComponent

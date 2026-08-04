@@ -1,4 +1,4 @@
-import { Component, effect, input, ViewChild } from '@angular/core';
+import { Component, effect, input, ViewChild, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,6 +9,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DeleteDialogComponent } from '../../task-form/delete-dialog/delete-dialog.component';
 
+
 @Component({
   selector: 'app-task-table',
   standalone: true,
@@ -18,6 +19,7 @@ import { DeleteDialogComponent } from '../../task-form/delete-dialog/delete-dial
 })
 export class TaskTableComponent {
   tasks = input<any[]>([]);
+  editTask = output<any>();
   dataSource = new MatTableDataSource<any>([]);
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
@@ -67,7 +69,11 @@ export class TaskTableComponent {
     this.dataSource.paginator = this.paginator;
 
   }
+  onEdit(task: any): void {
 
+    this.editTask.emit(task);
+
+  }
 
 
 }

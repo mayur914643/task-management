@@ -8,15 +8,16 @@ import { ApiService } from '../../../core/services/api.service';
 export class TaskService {
 
   private tasksState = signal<any[]>([]);
-
   tasks = this.tasksState.asReadonly();
 
+  private selectedTaskState = signal<any | null>(null);
+  selectedTask = this.selectedTaskState.asReadonly();
 
   constructor(
     private apiService: ApiService
   ) { }
 
-  getTasks() {
+  getTasksList() {
     this.apiService.getCall('tasks')
       .subscribe({
         next: (res) => {
@@ -51,13 +52,41 @@ export class TaskService {
         this.tasksState.update(
           tasks =>
             tasks.filter(
-              task => task.id !== id
+              task => task.id != id
             )
         );
 
       });
 
   }
+  getViewTask(id: number): void {
 
+    this.apiService.getCall(`tasks/${id}`)
+      .subscribe({
+        next: (res) => {
+          this.selectedTaskState.set(res);
+        },
+        error: (err) => {
+          console.log(err);
+        }
+      });
+
+  }
+
+  updateTask(id: number, task: any): void {
+    this.apiService.putCall(`tasks/${id}`, task)
+      .subscribe({
+        next: (updatedTask) => {
+          this.tasksState.update(tasks =>
+            tasks.map(item =>
+              item.id == id ? updatedTask : item
+            )
+          );
+
+        },error: (err) => {
+          console.log(err);
+        }
+      });
+  }
 
 }
