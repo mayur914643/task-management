@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { TaskService } from '../../services/task.service';
 
 @Component({
   selector: 'app-dashboard-summary',
@@ -11,31 +12,40 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './dashboard-summary.component.scss'
 })
 export class DashboardSummaryComponent {
- summary = [
+
+  constructor(private taskService: TaskService) { }
+
+  stats = this.taskService.dashboardStats;
+  summary = computed(() => [
+
     {
       title: 'Total Tasks',
-      count: 15,
+      count: this.stats().total,
       icon: 'assignment',
       class: 'total'
     },
+
     {
       title: 'Completed',
-      count: 8,
+      count: this.stats().completed,
       icon: 'task_alt',
       class: 'completed'
     },
+
     {
       title: 'In Progress',
-      count: 4,
+      count: this.stats().inProgress,
       icon: 'pending_actions',
       class: 'progress'
     },
+
     {
-      title: 'Overdue',
-      count: 3,
-      icon: 'warning',
-      class: 'overdue'
+      title: 'Todo',
+      count: this.stats().todo,
+      icon: 'schedule',
+      class: 'todo'
     }
-  ];
+
+  ]);
 
 }

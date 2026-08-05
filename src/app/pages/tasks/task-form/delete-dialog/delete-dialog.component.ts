@@ -15,7 +15,9 @@ import { MatIconModule } from '@angular/material/icon';
 export class DeleteDialogComponent {
  constructor(
     private dialogRef: MatDialogRef<DeleteDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { title: string }
+    @Inject(MAT_DIALOG_DATA) public data: { title: string;
+  message: string;
+ }
   ) {}
 
   cancel(): void {

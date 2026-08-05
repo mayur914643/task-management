@@ -8,6 +8,7 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DeleteDialogComponent } from '../../task-form/delete-dialog/delete-dialog.component';
+import { TaskService } from '../../services/task.service';
 
 
 @Component({
@@ -20,11 +21,12 @@ import { DeleteDialogComponent } from '../../task-form/delete-dialog/delete-dial
 export class TaskTableComponent {
   tasks = input<any[]>([]);
   editTask = output<any>();
+  deleteTask = output<any>();
   dataSource = new MatTableDataSource<any>([]);
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
 
-  constructor(private dialog: MatDialog) {
+  constructor(private dialog: MatDialog, private taskService: TaskService) {
     effect(() => {
 
       this.dataSource.data = this.tasks();
@@ -41,22 +43,24 @@ export class TaskTableComponent {
     'actions'
   ];
 
-  deleteTask(task: any): void {
+  deletedItem(task: any): void {
+    this.deleteTask.emit(task);
+  }
+
+  onDeleteTask(task: any): void {
 
     const dialogRef = this.dialog.open(DeleteDialogComponent, {
-      width: '420px',
-      disableClose: true,
+      width: '400px',
       data: {
-        title: task.title
+        title: 'Delete Task',
+        message: `Are you sure you want to delete "${task.title}"?`
       }
     });
 
     dialogRef.afterClosed().subscribe(result => {
 
       if (result) {
-
-        console.log('Delete API Call');
-
+        this.taskService.deleteTask(task.id);
       }
 
     });

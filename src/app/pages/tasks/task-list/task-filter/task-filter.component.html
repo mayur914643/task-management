@@ -6,7 +6,7 @@
 
     <input
       matInput
-      placeholder="Search by title"
+      placeholder="Search by title" 
       formControlName="search">
 
     <mat-icon matSuffix>search</mat-icon>
@@ -17,7 +17,7 @@
 
     <mat-label>Status</mat-label>
 
-    <mat-select formControlName="status">
+    <mat-select formControlName="status" >
 
       <mat-option value="">All</mat-option>
 
@@ -51,17 +51,17 @@
 
   <div class="action-buttons">
 
-    <button mat-stroked-button type="button">
+    <button mat-stroked-button type="button" (click)="reset()">
 
       Reset
 
     </button>
 
-    <button mat-raised-button color="primary" type="button">
+    <!-- <button mat-raised-button color="primary" type="button">
 
       Search
 
-    </button>
+    </button> -->
 
   </div>
 

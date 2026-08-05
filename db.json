@@ -1,14 +1,6 @@
 {
   "tasks": [
     {
-      "id": "1",
-      "title": "Learn Angular Signals",
-      "description": "Study Angular Signals",
-      "status": "todo",
-      "priority": "high",
-      "dueDate": "2026-08-10"
-    },
-    {
       "title": "Angular Signal",
       "description": "Naaa",
       "status": "in-progress",
@@ -18,7 +10,7 @@
     },
     {
       "title": "Angular Material",
-      "description": "Yess",
+      "description": "Yessssss",
       "status": "completed",
       "priority": "medium",
       "dueDate": "2026-08-04T18:30:00.000Z",
@@ -39,22 +31,6 @@
       "priority": "high",
       "dueDate": "2026-08-03T18:30:00.000Z",
       "id": "nk4gXwaOXzg"
-    },
-    {
-      "title": "Restart",
-      "description": "Follow the pipeline",
-      "status": "completed",
-      "priority": "medium",
-      "dueDate": "2026-08-10T18:30:00.000Z",
-      "id": "EUb28K_"
-    },
-    {
-      "title": "Learn Angular Signals112",
-      "description": "Study Angular Signals",
-      "status": "todo",
-      "priority": "high",
-      "dueDate": "2026-08-10",
-      "id": "iLoGHuX"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../../../core/services/api.service';
 
@@ -12,6 +12,39 @@ export class TaskService {
 
   private selectedTaskState = signal<any | null>(null);
   selectedTask = this.selectedTaskState.asReadonly();
+
+  private filterState = signal({
+    search: '',
+    status: '',
+    priority: ''
+  });
+
+  filter = this.filterState.asReadonly();
+  filteredTasks = computed(() => {
+
+    const tasks = this.tasks();
+
+    const filter = this.filter();
+
+    return tasks.filter(task => {
+
+      const matchesSearch =
+        !filter.search ||
+        task.title.toLowerCase().includes(filter.search.toLowerCase());
+
+      const matchesStatus =
+        !filter.status ||
+        task.status === filter.status;
+
+      const matchesPriority =
+        !filter.priority ||
+        task.priority === filter.priority;
+
+      return matchesSearch && matchesStatus && matchesPriority;
+
+    });
+
+  });
 
   constructor(
     private apiService: ApiService
@@ -44,7 +77,7 @@ export class TaskService {
       });
   }
 
-  deleteTask(id: number) {
+  deleteTask(id: any) {
 
     this.apiService.deleteCall(`tasks/${id}`)
       .subscribe(() => {
@@ -83,10 +116,48 @@ export class TaskService {
             )
           );
 
-        },error: (err) => {
+        }, error: (err) => {
           console.log(err);
         }
       });
   }
 
+  updateSearch(search: string): void {
+
+    this.filterState.update(filter => ({
+      ...filter,
+      search
+    }));
+
+  }
+  updateStatus(status: string): void {
+
+    this.filterState.update(filter => ({
+      ...filter,
+      status
+    }));
+
+  }
+
+  updatePriority(priority: string): void {
+
+    this.filterState.update(filter => ({
+      ...filter,
+      priority
+    }));
+
+  }
+
+  dashboardStats = computed(() => {
+
+    const tasks = this.tasks()
+
+    return {
+      total: tasks.length,
+      todo: tasks.filter(task => task.status == 'todo').length,
+      inProgress: tasks.filter(task => task.status == 'in-progress').length,
+      completed: tasks.filter(task => task.status == 'completed').length
+    };
+
+  });
 }
