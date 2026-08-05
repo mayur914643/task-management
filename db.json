@@ -1,36 +1,28 @@
 {
   "tasks": [
     {
-      "title": "Angular Signal",
-      "description": "Naaa",
+      "title": "Fix Login Bug",
+      "description": "Investigate and resolve the issue preventing users from logging into the application. Test the fix and deploy it after verification",
+      "status": "overdue",
+      "priority": "medium",
+      "dueDate": "2026/08/05",
+      "id": "gAmmYFR"
+    },
+    {
+      "title": "Update Documentation",
+      "description": "Review and update the project documentation to reflect the latest features, API changes, and setup instructions.",
       "status": "in-progress",
-      "priority": "medium",
-      "dueDate": "2026-08-03T18:30:00.000Z",
-      "id": "pkwXOnJ4WuE"
-    },
-    {
-      "title": "Angular Material",
-      "description": "Yessssss",
-      "status": "completed",
-      "priority": "medium",
-      "dueDate": "2026-08-04T18:30:00.000Z",
-      "id": "Qk-eNKWSrvA"
-    },
-    {
-      "title": "CSML ",
-      "description": "We make fun a bussiness",
-      "status": "completed",
       "priority": "low",
-      "dueDate": "2026-08-03T18:30:00.000Z",
-      "id": "bwX3yAuc6F8"
+      "dueDate": "2026/08/05",
+      "id": "nV8YHGQ"
     },
     {
-      "title": "metaagrow",
-      "description": "metaaaaaaa",
-      "status": "in-progress",
+      "title": "Design Landing Page",
+      "description": "Create a responsive landing page UI based on the provided wireframes. Ensure compatibility across desktop and mobile devices.",
+      "status": "completed",
       "priority": "high",
-      "dueDate": "2026-08-03T18:30:00.000Z",
-      "id": "nk4gXwaOXzg"
+      "dueDate": "2026/08/05",
+      "id": "cV24X-O"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

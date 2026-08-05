@@ -7,6 +7,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatMenuModule } from '@angular/material/menu';
 import { DeleteDialogComponent } from '../../task-form/delete-dialog/delete-dialog.component';
 import { TaskService } from '../../services/task.service';
 
@@ -14,7 +15,7 @@ import { TaskService } from '../../services/task.service';
 @Component({
   selector: 'app-task-table',
   standalone: true,
-  imports: [CommonModule, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, MatPaginatorModule],
+  imports: [CommonModule, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, MatPaginatorModule, MatMenuModule],
   templateUrl: './task-table.component.html',
   styleUrl: './task-table.component.scss'
 })
@@ -28,9 +29,8 @@ export class TaskTableComponent {
 
   constructor(private dialog: MatDialog, private taskService: TaskService) {
     effect(() => {
-
-      this.dataSource.data = this.tasks();
-
+      const tasks = [...this.tasks()];
+      this.dataSource.data = tasks.reverse();
     });
   }
 
@@ -50,7 +50,7 @@ export class TaskTableComponent {
   onDeleteTask(task: any): void {
 
     const dialogRef = this.dialog.open(DeleteDialogComponent, {
-      width: '400px',
+      width: '500px',
       data: {
         title: 'Delete Task',
         message: `Are you sure you want to delete "${task.title}"?`

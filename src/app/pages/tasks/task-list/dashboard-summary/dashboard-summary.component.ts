@@ -40,10 +40,10 @@ export class DashboardSummaryComponent {
     },
 
     {
-      title: 'Todo',
-      count: this.stats().todo,
+      title: 'Overdue',
+      count: this.stats().overdue,
       icon: 'schedule',
-      class: 'todo'
+      class: 'overdue'
     }
 
   ]);

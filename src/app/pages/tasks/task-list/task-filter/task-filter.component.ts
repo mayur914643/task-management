@@ -17,27 +17,17 @@ import { model, effect } from '@angular/core';
 })
 export class TaskFilterComponent {
 
+  showAdvancedFilters = false;
+
   constructor(private fb: FormBuilder, private taskService: TaskService) {}
 
-ngOnInit(): void {
-
-  this.filterForm.valueChanges.subscribe(value => {
-
-    this.taskService.updateSearch(
-      value.search ?? ''
-    );
-
-    this.taskService.updateStatus(
-      value.status ?? ''
-    );
-
-    this.taskService.updatePriority(
-      value.priority ?? ''
-    );
-
-  });
-
-}
+  ngOnInit(): void {
+    this.filterForm.valueChanges.subscribe(value => {
+      this.taskService.updateSearch(value.search ?? '');
+      this.taskService.updateStatus(value.status ?? '');
+      this.taskService.updatePriority(value.priority ?? '');
+    });
+  }
 
   filterForm = this.fb.group({
     search: [''],
@@ -45,17 +35,15 @@ ngOnInit(): void {
     priority: ['']
   });
 
+  toggleFilters(): void {
+    this.showAdvancedFilters = !this.showAdvancedFilters;
+  }
+
   reset(): void {
-
-  this.filterForm.reset({
-
-    search: '',
-
-    status: '',
-
-    priority: ''
-
-  });
-
-}
+    this.filterForm.reset({
+      search: '',
+      status: '',
+      priority: ''
+    });
+  }
 }

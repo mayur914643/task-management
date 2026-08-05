@@ -39,7 +39,7 @@ export class TaskListComponent {
   onDeleteTask(task: any): void {
 
   const dialogRef = this.dialog.open(DeleteDialogComponent, {
-    width: '400px',
+    width: '500px',
     data: {
       title: 'Delete Task',
       message: `Are you sure you want to delete "${task.title}"?`

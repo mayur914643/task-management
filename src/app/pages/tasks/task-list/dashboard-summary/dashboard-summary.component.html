@@ -6,19 +6,17 @@
 
       <div class="card-content">
 
-        <div>
+        <div class="card-main">
+          <mat-icon class="card-icon">
+            {{item.icon}}
+          </mat-icon>
 
-          <h3>{{item.title}}</h3>
+          <div class="card-text">
+            <h3>{{item.title}}</h3>
+          </div>
 
           <h2>{{item.count}}</h2>
-
         </div>
-
-        <mat-icon>
-
-          {{item.icon}}
-
-        </mat-icon>
 
       </div>
 

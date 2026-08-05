@@ -26,7 +26,13 @@ export class TaskService {
 
     const filter = this.filter();
 
-    return tasks.filter(task => {
+    const sortedTasks = [...tasks].sort((a, b) => {
+      const aTime = new Date(a.createdAt || 0).getTime();
+      const bTime = new Date(b.createdAt || 0).getTime();
+      return bTime - aTime;
+    });
+
+    return sortedTasks.filter(task => {
 
       const matchesSearch =
         !filter.search ||
@@ -54,7 +60,12 @@ export class TaskService {
     this.apiService.getCall('tasks')
       .subscribe({
         next: (res) => {
-          this.tasksState.set(res);
+          const sortedTasks = [...res].sort((a, b) => {
+            const aTime = new Date(a.createdAt || 0).getTime();
+            const bTime = new Date(b.createdAt || 0).getTime();
+            return bTime - aTime;
+          });
+          this.tasksState.set(sortedTasks);
         },
         error: (err) => {
           console.log(err);
@@ -68,10 +79,14 @@ export class TaskService {
       .subscribe({
         next: (res) => {
           this.tasksState.update(
-            (tasks) => [
-              ...tasks,
-              res
-            ]
+            (tasks) => {
+              const updatedTasks = [res, ...tasks];
+              return updatedTasks.sort((a, b) => {
+                const aTime = new Date(a.createdAt || 0).getTime();
+                const bTime = new Date(b.createdAt || 0).getTime();
+                return bTime - aTime;
+              });
+            }
           );
         }
       });
@@ -104,6 +119,10 @@ export class TaskService {
         }
       });
 
+  }
+
+  clearSelectedTask(): void {
+    this.selectedTaskState.set(null);
   }
 
   updateTask(id: number, task: any): void {
@@ -154,7 +173,7 @@ export class TaskService {
 
     return {
       total: tasks.length,
-      todo: tasks.filter(task => task.status == 'todo').length,
+      overdue: tasks.filter(task => task.status == 'overdue').length,
       inProgress: tasks.filter(task => task.status == 'in-progress').length,
       completed: tasks.filter(task => task.status == 'completed').length
     };

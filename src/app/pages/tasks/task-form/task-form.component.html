@@ -37,9 +37,9 @@
 
                 <mat-select formControlName="status">
 
-                    <mat-option value="todo">
+                    <mat-option value="overdue">
 
-                        Todo
+                        Overdue
 
                     </mat-option>
 
@@ -91,7 +91,11 @@
 
                 <mat-label>Due Date</mat-label>
 
-                <input matInput [matDatepicker]="picker" formControlName="dueDate">
+                <input
+                  matInput
+                  [matDatepicker]="picker"
+                  formControlName="dueDate"
+                  (click)="picker.open()">
 
                 <mat-datepicker-toggle matIconSuffix [for]="picker">
                 </mat-datepicker-toggle>

@@ -3,14 +3,36 @@ table {
   background: white;
 }
 
-.mat-mdc-header-row {
+.dense-table .mat-mdc-header-cell,
+.dense-table .mat-mdc-cell {
+  padding: 8px 12px;
+}
+
+.dense-table .mat-mdc-header-row {
   background: #f5f5f5;
 }
 
-.mat-column-actions {
-  width: 120px;
+.dense-table .mat-column-actions {
+  width: 96px;
 }
 
-mat-chip {
+.dense-table mat-chip {
   text-transform: capitalize;
+  min-height: 24px;
+  padding: 0 8px;
+}
+
+.dense-table .mat-mdc-row {
+  height: 44px;
+}
+
+.truncate-cell {
+  max-width: 220px;
+}
+
+.truncate-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

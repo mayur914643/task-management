@@ -1,23 +1,37 @@
-mat-dialog-content{
-
-    min-width:320px;
-
-    font-size:15px;
-
+:host {
+  display: block;
 }
 
-h2{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:10px;
-
+.dialog-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0 4px;
+  text-align: center;
 }
 
-mat-dialog-actions{
+mat-dialog-content {
+  min-width: 320px;
+  font-size: 15px;
+  color: #444;
+  padding-top: 8px;
+  text-align: center;
+}
 
-    padding-top:20px;
+mat-dialog-content p {
+  margin: 0;
+  line-height: 1.5;
+}
 
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+mat-dialog-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+  gap: 8px;
 }

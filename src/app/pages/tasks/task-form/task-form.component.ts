@@ -23,7 +23,11 @@ export class TaskFormComponent {
     effect(() => {
       const task = this.taskService.selectedTask();
       if (task) {
-        this.taskForm.patchValue(task);
+        const normalizedTask = {
+          ...task,
+          dueDate: this.parseDate(task.dueDate)
+        };
+        this.taskForm.patchValue(normalizedTask);
       }
     });
   }
@@ -40,8 +44,15 @@ export class TaskFormComponent {
   });
 
   ngOnInit(): void {
-    this.taskId = this.route.snapshot.paramMap.get('id')
-    this.getView()
+    this.route.paramMap.subscribe(params => {
+      this.taskId = params.get('id');
+      this.taskForm.reset();
+      this.taskService.clearSelectedTask();
+
+      if (this.taskId) {
+        this.getView();
+      }
+    });
   }
 
   getView() {
@@ -49,6 +60,8 @@ export class TaskFormComponent {
   }
 
   onCancel(): void {
+    this.taskForm.reset();
+    this.taskService.clearSelectedTask();
     this.router.navigate(['/tasks']);
   }
 
@@ -56,17 +69,52 @@ export class TaskFormComponent {
     if (this.taskForm.invalid) {
       return;
     }
-    const task = this.taskForm.getRawValue();
+    const formValue = this.taskForm.getRawValue();
+    const task = {
+      ...formValue,
+      dueDate: this.formatDate(formValue.dueDate)
+    };
+
     if (this.taskId) {
-
       this.taskService.updateTask(this.taskId, task);
-
     } else {
-
       this.taskService.addTask(task);
-
     }
+
+    this.taskForm.reset();
+    this.taskService.clearSelectedTask();
     this.router.navigate(['/tasks']);
+  }
+
+  private parseDate(value: any): Date | null {
+    if (!value) {
+      return null;
+    }
+
+    if (value instanceof Date) {
+      return value;
+    }
+
+    const parsed = new Date(value);
+    return isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  private formatDate(value: any): string {
+    if (!value) {
+      return '';
+    }
+
+    const date = value instanceof Date ? value : new Date(value);
+
+    if (isNaN(date.getTime())) {
+      return '';
+    }
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}/${month}/${day}`;
   }
 
 }
